@@ -129,10 +129,13 @@ private:
 
                 wxRect badge(rect.x + rect.width - (textSize.x + badgePad * 2), rect.y + rect.height - (textSize.y + badgePad * 2), textSize.x + badgePad * 2, textSize.y + badgePad * 2);
 
-                dc.SetPen(*wxBLACK_PEN);
-                dc.SetBrush(*wxBLACK_BRUSH);
+                dc.SetPen(*wxTRANSPARENT_PEN);
+                dc.SetBrush(wxBrush(wxColour(0, 0, 0, 200)));
                 dc.DrawRectangle(badge);
+
+                dc.SetTextForeground(*wxWHITE);
                 dc.DrawText(countText, badge.x + badgePad, badge.y + badgePad);
+                dc.SetTextForeground(GetForegroundColour());
 
                 dc.SetFont(GetFont());
             }
